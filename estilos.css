@@ -31,17 +31,6 @@ section { padding: clamp(48px, 7vw, 88px) var(--lado); }
 .saltar { position: absolute; left: -999px; z-index: 3; background: var(--blanco); padding: 12px; }
 .saltar:focus { left: 8px; top: 8px; }
 
-/* Dato pendiente: visible a propósito */
-.falta {
-  display: inline-block;
-  padding: 3px 10px;
-  border: 2px dashed var(--rojo);
-  border-radius: 8px;
-  background: #fff;
-  color: #b01810;
-  font: 700 16px/1.4 Nunito, system-ui, sans-serif;
-}
-
 /* Barra superior */
 header {
   position: sticky; top: 0; z-index: 2;
@@ -83,24 +72,27 @@ nav a:hover { text-decoration: underline; text-decoration-color: var(--verde); t
 .rojo { background: var(--rojo); color: var(--blanco); }
 .boton:hover { background: var(--negro); color: var(--blanco); }
 
-/* Productos: etiquetas colgadas de la línea verde del logo */
-.productos p { margin-top: 12px; max-width: 60ch; }
-.estante {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px;
-  padding: 0; margin-top: 20px; list-style: none;
+/* Productos: cada dibujo se apoya en un estante verde, como la línea del logo */
+.productos p { margin-top: 12px; }
+.estante, .bancos ul { padding: 0; list-style: none; }
+.estante { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px; margin-top: 36px; }
+.estante img { width: min(100%, 184px); margin-inline: auto; }
+.estante h3 { padding-top: 14px; border-top: 8px solid var(--verde); }
+.estante p { margin-top: 4px; }
+h3 { font: 600 24px/1.2 var(--titulos); text-wrap: balance; }
+.bancos {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px;
+  margin-top: 48px; padding: 24px clamp(20px, 3vw, 36px); border-radius: 20px; background: var(--amarillo);
 }
-.estante li {
-  display: grid; place-items: center; min-height: 132px; padding: 24px 12px;
-  border-bottom: 8px solid var(--verde);
-  font: 600 24px/1.2 var(--titulos); text-align: center;
-}
+.bancos ul { display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 20px; font-weight: 700; }
 
 /* Ubicación y horario */
 .visita { display: grid; grid-template-columns: 1fr 1fr; }
 .ubicacion { display: flex; gap: clamp(20px, 3vw, 44px); background: var(--rojo); color: var(--blanco); }
 .pin { flex: none; width: clamp(72px, 11vw, 150px); align-self: flex-start; }
-address { display: grid; justify-items: start; gap: 10px; margin-top: 20px; font-style: normal; font-size: 20px; }
-.ubicacion p { margin-top: 10px; }
+.ubicacion p { margin: 16px 0 24px; max-width: 28ch; font-size: 20px; }
+.ubicacion .boton { display: inline-block; color: var(--negro); }
+.ubicacion .boton:hover { color: var(--blanco); }
 .horario { background: var(--naranja); }
 dl { margin-top: 14px; }
 dl div {
@@ -110,6 +102,7 @@ dl div {
 dl div:last-child { border: 0; }
 dt { font-weight: 700; }
 dd { font-size: 20px; }
+dd a { display: inline-block; padding-block: 8px; }
 
 /* Contacto */
 .contacto { background: var(--negro); color: var(--blanco); }
@@ -127,8 +120,7 @@ footer a { display: flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 640px) {
   .inicio .ancho, .visita, .contacto .ancho { grid-template-columns: 1fr; }
-  .estante { grid-template-columns: 1fr 1fr; gap: 0 16px; }
-  .estante li { min-height: 108px; padding-inline: 0; }
+  .estante { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
   .toldo { height: 72px; background-size: 90px 72px; }
   .rotulo { width: min(78vw, 360px); margin-inline: auto; padding-top: 28px; }
   .saludo { padding-top: 0; }
