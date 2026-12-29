@@ -1,0 +1,133 @@
+/* Colores tomados del logo */
+:root {
+  --naranja: #f5a20a;
+  --amarillo: #fbd106;
+  --rojo: #d6221a;
+  --verde: #99cc33;
+  --negro: #111;
+  --blanco: #fff;
+  --lado: max(5vw, 16px);
+  --titulos: Fredoka, "Trebuchet MS", sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+body {
+  color-scheme: light;
+  background: var(--blanco);
+  color: var(--negro);
+  font: 17px/1.55 Nunito, system-ui, sans-serif;
+  overflow-x: clip;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+h1, h2 { font-family: var(--titulos); font-weight: 600; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 72px); }
+h2 { font-size: clamp(32px, 4vw, 48px); }
+.ancho { max-width: 1160px; margin-inline: auto; }
+section { padding: clamp(48px, 7vw, 88px) var(--lado); }
+
+.saltar { position: absolute; left: -999px; z-index: 3; background: var(--blanco); padding: 12px; }
+.saltar:focus { left: 8px; top: 8px; }
+
+/* Barra superior */
+header {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 52px; padding-inline: var(--lado);
+  background: var(--negro); color: var(--blanco);
+}
+header a { display: flex; align-items: center; min-height: 48px; text-decoration: none; }
+.marca { font: 600 22px var(--titulos); color: var(--amarillo); }
+nav { display: flex; gap: 28px; font-weight: 700; }
+nav a:hover { text-decoration: underline; text-decoration-color: var(--verde); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* Inicio */
+.inicio { padding: 0 0 clamp(40px, 6vw, 80px); background: var(--amarillo); }
+.toldo {
+  position: relative; z-index: 1;
+  height: 96px;
+  background: url("img/toldo.svg") center top / 120px 96px repeat-x;
+  filter: drop-shadow(0 6px 0 rgb(0 0 0 / .14));
+}
+.inicio .ancho {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  gap: clamp(24px, 5vw, 72px); padding-inline: var(--lado);
+}
+/* El logo cuelga del toldo como un rótulo */
+.rotulo { position: relative; max-width: 520px; padding-top: 44px; }
+.rotulo::before {
+  content: ""; position: absolute; top: -90px; left: 32%; right: 28%; height: 188px;
+  border: solid var(--negro); border-width: 0 4px;
+}
+.rotulo img { position: relative; filter: drop-shadow(0 10px 0 rgb(0 0 0 / .14)); }
+.saludo { padding-top: 32px; }
+.saludo p { margin-top: 18px; max-width: 34ch; font-size: 20px; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.boton {
+  padding: 13px 26px; border: 3px solid var(--negro); border-radius: 999px;
+  background: var(--blanco); font: 600 19px/1.2 var(--titulos); text-decoration: none;
+}
+.rojo { background: var(--rojo); color: var(--blanco); }
+.boton:hover { background: var(--negro); color: var(--blanco); }
+
+/* Productos: cada dibujo se apoya en un estante verde, como la línea del logo */
+.productos p { margin-top: 12px; }
+.estante, .bancos ul { padding: 0; list-style: none; }
+.estante { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px; margin-top: 36px; }
+.estante img { width: min(100%, 184px); margin-inline: auto; }
+.estante h3 { padding-top: 14px; border-top: 8px solid var(--verde); }
+.estante p { margin-top: 4px; }
+h3 { font: 600 24px/1.2 var(--titulos); text-wrap: balance; }
+.bancos {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px;
+  margin-top: 48px; padding: 24px clamp(20px, 3vw, 36px); border-radius: 20px; background: var(--amarillo);
+}
+.bancos ul { display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 20px; font-weight: 700; }
+
+/* Ubicación y horario */
+.visita { display: grid; grid-template-columns: 1fr 1fr; }
+.ubicacion { display: flex; gap: clamp(20px, 3vw, 44px); background: var(--rojo); color: var(--blanco); }
+.pin { flex: none; width: clamp(72px, 11vw, 150px); align-self: flex-start; }
+address { margin: 16px 0 24px; max-width: 34ch; font-size: 20px; font-style: normal; }
+address p + p { margin-top: 10px; font-size: 17px; }
+.ubicacion .boton { display: inline-block; color: var(--negro); }
+.ubicacion .boton:hover { color: var(--blanco); }
+.horario { background: var(--naranja); }
+dl { margin-top: 14px; }
+dl div {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px 16px; padding: 14px 0; border-bottom: 2px solid currentColor;
+}
+dl div:last-child { border: 0; }
+dt { font-weight: 700; }
+dd { font-size: 20px; }
+dd a { display: inline-block; padding-block: 8px; }
+
+/* Contacto */
+.contacto { background: var(--negro); color: var(--blanco); }
+.contacto .ancho { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(24px, 6vw, 88px); }
+.contacto h2 { color: var(--amarillo); }
+.contacto p { margin-top: 14px; max-width: 34ch; font-size: 20px; }
+.contacto dl { margin-top: 0; }
+.contacto dl div { border-color: #555; }
+
+footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px;
+  padding: 14px var(--lado); background: var(--amarillo); font-weight: 700;
+}
+footer a { display: flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 640px) {
+  .inicio .ancho, .visita, .contacto .ancho { grid-template-columns: 1fr; }
+  .estante { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .toldo { height: 72px; background-size: 90px 72px; }
+  .rotulo { width: min(78vw, 360px); margin-inline: auto; padding-top: 28px; }
+  .saludo { padding-top: 0; }
+}
+@media (max-width: 560px) {
+  .marca { display: none; }
+  nav { flex: 1; justify-content: space-between; gap: 8px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
