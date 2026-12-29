@@ -90,7 +90,8 @@ h3 { font: 600 24px/1.2 var(--titulos); text-wrap: balance; }
 .visita { display: grid; grid-template-columns: 1fr 1fr; }
 .ubicacion { display: flex; gap: clamp(20px, 3vw, 44px); background: var(--rojo); color: var(--blanco); }
 .pin { flex: none; width: clamp(72px, 11vw, 150px); align-self: flex-start; }
-.ubicacion p { margin: 16px 0 24px; max-width: 28ch; font-size: 20px; }
+address { margin: 16px 0 24px; max-width: 34ch; font-size: 20px; font-style: normal; }
+address p + p { margin-top: 10px; font-size: 17px; }
 .ubicacion .boton { display: inline-block; color: var(--negro); }
 .ubicacion .boton:hover { color: var(--blanco); }
 .horario { background: var(--naranja); }
