@@ -146,13 +146,15 @@ figcaption [aria-pressed="true"], .opciones [aria-pressed="true"] { background: 
   grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 0 clamp(32px, 5vw, 88px);
   margin-top: clamp(8px, 2vw, 32px); padding-top: 28px; border-top: 3px solid var(--negro);
 }
-.horario dl { grid-row: 1 / 3; grid-column: 2; }
-.horario dl div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 32px; padding-bottom: 12px; }
-.horario dt { font-size: 20px; }
-.horario dd { font-size: clamp(24px, 2.6vw, 40px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.horario .hoy dt { font-weight: 700; }
-.horario .hoy dt::after { content: "Hoy"; margin-left: 10px; padding: 3px 10px; border-radius: 6px; background: var(--negro); color: #fff; font-size: 16px; }
-.horario p { margin-top: 8px; }
+table { width: 100%; border: 2px solid var(--negro); border-radius: 12px; border-spacing: 0; overflow: hidden; background: var(--negro); font-variant-numeric: tabular-nums; }
+th, td { padding: 14px clamp(12px, 2vw, 24px); text-align: left; vertical-align: middle; line-height: 1.25; }
+thead th { padding-block: 10px; background: var(--negro); color: #fff; font-size: 16px; font-weight: 600; }
+tbody th { width: 40%; font-size: 18px; font-weight: 500; }
+tbody td { font-size: clamp(18px, 1.8vw, 26px); font-weight: 700; }
+tbody tr > * { background: #fff; }
+tbody tr + tr > * { border-top: 2px solid var(--negro); }
+tbody .hoy > * { background: var(--amarillo); }
+.hoy th::after { content: "Hoy"; display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 6px; background: var(--negro); color: #fff; font-size: 16px; }
 
 /* Contacto */
 .contacto { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: clamp(28px, 4vw, 56px) clamp(32px, 7vw, 120px); align-items: start; background: var(--verde); }
@@ -200,7 +202,6 @@ footer a { display: flex; align-items: center; min-height: 48px; }
   .mueble li:nth-child(even) svg { margin-left: var(--lado); }
   .mueble li:nth-child(even) h3 { padding-left: var(--lado); }
   .horario { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .horario dl { grid-area: auto; }
   .contacto form { grid-area: auto; }
 }
 @media (max-width: 560px) {
@@ -219,7 +220,9 @@ footer a { display: flex; align-items: center; min-height: 48px; }
   .letreros li::before { inset: -26px 22% 100%; height: 26px; }
   .letreros li + li::before { inset-block-start: -18px; height: 18px; }
   form .boton { width: 100%; }
-  .horario dl div { flex-direction: column; }
+  .hoy th::after { display: table; margin: 6px 0 0; }
+  th, td { padding-inline: 10px; }
+  tbody th { width: 32%; }
   figcaption span { margin-left: 0; }
   .accesos {
     position: fixed; inset: auto 0 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;

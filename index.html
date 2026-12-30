@@ -111,12 +111,15 @@
       </figcaption>
     </figure>
     <div class="horario" id="horario">
-      <h3>Horario</h3>
-      <dl>
-        <div data-dias="1-6"><dt>Lunes a sábado</dt><dd>8:30 a. m. a 6:00 p. m.</dd></div>
-        <div data-dias="0"><dt>Domingo</dt><dd>Cerrado</dd></div>
-      </dl>
-      <p>Si es feriado, escríbenos antes de venir.</p>
+      <h3 id="titulo-horario">Horario</h3>
+      <table aria-labelledby="titulo-horario">
+        <thead><tr><th scope="col">Día</th><th scope="col">Abre</th><th scope="col">Cierra</th></tr></thead>
+        <tbody>
+          <tr data-dias="1-6"><th scope="row">Lunes a sábado</th><td>8:30 a.&nbsp;m.</td><td>6:00 p.&nbsp;m.</td></tr>
+          <tr data-dias="0"><th scope="row">Domingo</th><td colspan="2">Cerrado</td></tr>
+          <tr><th scope="row">Feriados</th><td colspan="2">Escríbenos antes de venir</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
