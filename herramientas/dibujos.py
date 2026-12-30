@@ -96,18 +96,25 @@ for y,f in ((408,f1),(576,f2),(742,f3)):
 b+=r(BX-14,120,16,640,K)+r(BX1-2,120,16,640,K)+toldo(4,876,20,170,236,110)
 svg("tienda.svg",880,760,b)
 
-# Croquis de la ubicación (sin escala). El texto usa la fuente de la página, por eso va incrustado en index.html.
-def t(x,y,s,sz=25,f=K,w=600,x2=""): return f'<text x="{x}" y="{y}" font-size="{sz}" font-weight="{w}" fill="{f}" text-anchor="middle"{x2}>{s}</text>'
-M="#fbc45c"
-b=r(0,0,560,720,W,10)
-for x,w in ((0,240),(306,254)):
-    for y,h in ((188,120),(360,130),(542,178)): b+=r(x,y,w,h,M,6)
-b+=r(0,0,560,136,V,6)+"".join(c(x,y,q,V2) for x,y,q in ((44,42,24),(98,96,18),(500,50,28),(452,100,16)))
-b+=t(280,78,"Parque central",31,K,700)+l("M254 160V512H300",R,7,' stroke-dasharray="2 17"')
-b+=t(0,0,"Calle de la municipalidad",22,K,500,' transform="translate(280 336) rotate(90)"')
-b+=r(116,402,124,88,W,6)+t(178,455,"Alutech")
-b+=r(62,542,178,108,W,6)+t(151,590,"Mi Tienda")+t(151,620,"Natural")
-b+=r(434,542,126,108,W,6)+t(497,580,"Clínica",22)+t(497,606,"Dental Los",22)+t(497,632,"Valles",22)
-b+=r(306,542,122,108,K,6)+t(367,604,"Donde",29,A,800)+t(367,635,"Vivi",29,A,800)
-b+='<g transform="translate(367 568) scale(.44)">'+p("M0 0C-27-64-88-104-88-172a88 88 0 1 1 176 0C88-104 27-64 0 0Z",R)+c(0,-172,46,W)+'</g>'
-svg("croquis.svg",560,720,b)  # copiar dentro de <figure> en index.html
+# Croquis de la ubicación, trazado sobre la vista de Google Maps con el norte arriba. Los locales van
+# más grandes que en la realidad. El texto usa la fuente de la página: copiar el resultado dentro de
+# <figure> en index.html.
+def t(x,y,s,sz=30,f=K,w=600,giro=7): return f'<text transform="translate({x:g} {y:g}) rotate({giro})" font-size="{sz}" font-weight="{w}" fill="{f}" text-anchor="middle">{s}</text>'
+CX,CY=822,441                                      # cruce de Alutech
+def q(e,n): return CX+e+.2*n, CY+.124*e-n          # este y norte, medidos desde el cruce
+def lote(e0,e1,n0,n1,f): return p("M"+"L".join(f"{x:.0f} {y:.0f}" for x,y in (q(e0,n0),q(e1,n0),q(e1,n1),q(e0,n1)))+"Z",f)
+def calle(e0,n0,e1,n1,w): return '<path d="M{:.0f} {:.0f}L{:.0f} {:.0f}" stroke="{}" stroke-width="{}"/>'.format(*q(e0,n0),*q(e1,n1),W,w)
+def rotulo(e0,e1,n0,n1,lineas,**k):
+    x,y=q((e0+e1)/2,(n0+n1)/2); sz=k.get("sz",30); alto=sz*1.08
+    return "".join(t(x-(i-(len(lineas)-1)/2)*4,y+sz*.35+(i-(len(lineas)-1)/2)*alto,li,**k) for i,li in enumerate(lineas))
+b=r(325,195,805,430,"#fbc45c")
+b+=lote(-600,-313,-400,-22,V)+calle(-600,0,400,0,46)+calle(0,-300,0,300,46)+calle(-290,-300,-290,300,46)+calle(272,-300,272,-10,40)
+b+="".join(c(x,y,z,V2) for x,y,z in ((368,436,17),(458,450,13),(352,592,22)))
+b+=t(417,515,"Parque")+t(413,548,"central")
+for caja_,lineas in (((-196,-25,-108,-25),["Alutech"]),((-196,-25,54,146),["Mi Tienda","Natural"]),((25,248,152,232),["Clínica Dental","Los Valles"])):
+    b+=lote(*caja_,W)+rotulo(*caja_,lineas)
+b+=lote(25,248,54,146,K)+rotulo(62,248,54,146,["Donde Vivi"],sz=31,f=A,w=800)
+x0,y0=q(-290,0);x1,y1=q(0,0);x2,y2=q(0,92)
+b+=l(f"M{x0:.0f} {y0:.0f}L{x1:.0f} {y1:.0f}L{x2:.0f} {y2:.0f}",R,8,' stroke-dasharray="1 19"')
+x,y=q(48,72); b+=f'<g transform="translate({x:.0f} {y:.0f}) scale(.3)">'+p("M0 0C-27-64-88-104-88-172a88 88 0 1 1 176 0C88-104 27-64 0 0Z",R)+c(0,-172,46,W)+'</g>'
+(IMG/"croquis.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="325 195 805 430">{b}</svg>\n',encoding="utf-8")
