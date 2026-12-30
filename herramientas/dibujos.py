@@ -116,8 +116,11 @@ for caja_,lineas in (((-196,-25,-108,-25),["Alutech"]),((-196,-25,54,146),["Mi T
 b+=lote(25,248,54,146,K)+rotulo(66,248,54,146,["Donde Vivi"],sz=31,f=A,w=800)
 # Ruta en carro: la vuelta por La Casa de la Abuela, porque por Alutech es contravía
 ruta=[q(-290,30),q(-290,285),q(0,285),q(0,134)]
-b+=l("M"+"L".join(f"{x:.0f} {y:.0f}" for x,y in ruta),R,8,' stroke-dasharray="1 19"')
-def flecha(e,n,giro): x,y=q(e,n); return f'<path transform="translate({x:.0f} {y:.0f}) rotate({giro})" d="M-13-15L15 0L-13 15Z" fill="{R}" stroke="{W}" stroke-width="5" paint-order="stroke"/>'
-b+=flecha(-290,150,-79)+flecha(-145,285,7)+flecha(-3,112,101)
+b+=l("M"+"L".join(f"{x:.0f} {y:.0f}" for x,y in ruta),R,9)
+# Ruta a pie: directo por la esquina de Alutech
+pie=[q(-250,0),q(0,0),q(0,58)]
+b+=l("M"+"L".join(f"{x:.0f} {y:.0f}" for x,y in pie),K,9,' stroke-dasharray="1 17"')
+def flecha(e,n,giro,color=R): x,y=q(e,n); return f'<path transform="translate({x:.0f} {y:.0f}) rotate({giro})" d="M-13-15L15 0L-13 15Z" fill="{color}" stroke="{W}" stroke-width="5" paint-order="stroke"/>'
+b+=flecha(-290,150,-79)+flecha(-145,285,7)+flecha(-3,120,101)+flecha(0,70,-79,K)
 x,y=q(58,72); b+=f'<g transform="translate({x:.0f} {y:.0f}) scale(.3)">'+p("M0 0C-27-64-88-104-88-172a88 88 0 1 1 176 0C88-104 27-64 0 0Z",R)+c(0,-172,46,W)+'</g>'
 (IMG/"croquis.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="350 70 800 530">{b}</svg>\n',encoding="utf-8")
