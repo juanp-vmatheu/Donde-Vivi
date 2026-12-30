@@ -80,13 +80,13 @@ section, footer { padding: var(--alto) var(--lado); }
 .mueble { display: grid; grid-template-columns: 6fr 5fr; margin-top: clamp(32px, 5vw, 72px); row-gap: clamp(36px, 4.5vw, 68px); }
 .mueble li { display: flex; flex-direction: column; justify-content: flex-end; }
 .mueble img { width: auto; max-width: calc(100% - var(--lado)); height: clamp(120px, 11.4vw, 210px); margin-left: var(--lado); object-fit: contain; object-position: left bottom; }
-.golosinas img, .bebidas img { margin-left: 24px; }
+.golosinas img, .empaques img { margin-left: 24px; }
 .mueble h3 {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px;
   padding: 12px var(--lado); background: #fff; color: var(--negro);
   box-shadow: 0 10px 0 var(--rojo-oscuro); font-size: clamp(22px, 2.1vw, 32px); font-weight: 700; line-height: 1.2;
 }
-.golosinas h3, .bebidas h3 { padding-left: 24px; }
+.golosinas h3, .empaques h3 { padding-left: 24px; }
 .mueble span { font-size: 17px; font-weight: 400; }
 
 /* Lista para WhatsApp */
@@ -149,8 +149,8 @@ figcaption span { display: flex; align-items: center; gap: 10px; }
   .tienda { max-height: none; }
   .mueble { grid-template-columns: minmax(0, 1fr); }
   .mueble img { max-width: calc(100% - 2 * var(--lado)); height: auto; max-height: 150px; }
-  .golosinas img, .bebidas img { margin-left: var(--lado); }
-  .golosinas h3, .bebidas h3 { padding-left: var(--lado); }
+  .golosinas img, .empaques img { margin-left: var(--lado); }
+  .golosinas h3, .empaques h3 { padding-left: var(--lado); }
 }
 @media (max-width: 560px) {
   body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); background: var(--negro); }

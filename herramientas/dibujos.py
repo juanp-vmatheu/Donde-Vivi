@@ -27,11 +27,6 @@ def bolsa(c1,c2,w=78,h=100):
     return w, '<g transform="translate(0 -5)">'+p(f"M0 {-h}{z}L{w-5} {-h+16}Q{w+5} {-h/2:g} {w-5} -12L{w} 0{b}L5 -12Q-5 {-h/2:g} 5 {-h+16}Z",c1)+p(f"M{w*.72:g} {-h+16}H{w-5}Q{w+5} {-h/2:g} {w-5} -12H{w*.72:g}Q{w*.85:g} {-h/2:g} {w*.72:g} {-h+16}Z",c2)+f'<ellipse cx="{w*.46:g}" cy="{-h*.5:g}" rx="{w*.34:g}" ry="{h*.2:g}" fill="{W}"/>'+l(f"M{w*.28:g} {-h*.47:g}q{w*.18:g} {-h*.13:g} {w*.36:g} 0",N,7)+'</g>'
 def frasco(c1,c2,tapa,h=78,w=58):
     return w, r(0,-h+12,w,h-12,G,10)+r(4,-h+26,w-8,h-30,c1,7)+r(w*.72,-h+26,w*.28-4,h-30,c2,5)+r(4,-h,w-8,16,tapa,4)+r(8,-h*.5,w-22,h*.26,W,3)
-def botella(c1,c2,et,h=136,w=42):
-    k=w*.17
-    return w, p(f"M0-4Q0 0 4 0H{w-4}Q{w} 0 {w}-4V{-h*.54:g}Q{w} {-h*.66:g} {w/2+k:g} {-h*.74:g}V{-h}H{w/2-k:g}V{-h*.74:g}Q0 {-h*.66:g} 0 {-h*.54:g}Z",c1)+p(f"M{w*.72:g} 0H{w-4}Q{w} 0 {w}-4V{-h*.54:g}Q{w} {-h*.62:g} {w*.72:g} {-h*.68:g}Z",c2)+r(0,-h*.48,w,h*.28,W)+r(0,-h*.42,w,h*.16,et)+r(w/2-k-2,-h-5,2*k+4,12,et,2)
-def ron(h=128,w=58):
-    return w, r(0,-h*.7,w,h*.7,AMB,7)+r(w*.74,-h*.7+5,w*.26,h*.7-10,"#a34f05")+r(w/2-9,-h*.86,18,h*.2,AMB)+r(w/2-12,-h,24,20,K,3)+r(7,-h*.55,w-14,h*.38,A)+r(13,-h*.46,w-26,6,R)+r(13,-h*.36,w-26,6,K)
 def aceite(h=122,w=52):
     return w, p(f"M0-5Q0 0 5 0H{w-5}Q{w} 0 {w}-5V{-h*.6:g}Q{w} {-h*.76:g} {w*.66:g} {-h*.84:g}V{-h*.9:g}H{w*.34:g}V{-h*.84:g}Q0 {-h*.76:g} 0 {-h*.6:g}Z",A)+p(f"M{w*.74:g} 0H{w-5}Q{w} 0 {w}-5V{-h*.6:g}Q{w} {-h*.7:g} {w*.74:g} {-h*.78:g}Z",A2)+r(w*.28,-h,w*.44,15,V2,3)+r(5,-h*.5,w-10,h*.3,V)+c(w/2,-h*.35,8,W)
 def caja(c1,c2,w=66,h=98):
@@ -93,18 +88,23 @@ def semitas(texto,w=112):
     """Pan redondo con cubierta de azúcar marcada en cuadros, en una bandeja."""
     def semita(x,y): return p(f"M{x-24} {y}Q{x-27} {y-17} {x-20} {y-20}H{x+20}Q{x+27} {y-17} {x+24} {y}Z","#c47a2c")+p(f"M{x-23} {y-13}Q{x-22} {y-34} {x} {y-34}T{x+23} {y-13}Q{x+12} {y-9} {x} {y-13}T{x-23} {y-13}Z","#ffe9b8")+l(f"M{x-12} {y-28}L{x+4} {y-15}M{x} {y-31}L{x+15} {y-18}M{x+12} {y-28}L{x-4} {y-15}M{x} {y-31}L{x-15} {y-18}","#d99a3f",2)
     return w, semita(29,-36)+semita(83,-36)+semita(56,-71)+p(f"M0 -35H{w}L{w-6} 0H6Z","#8a5a2b")+r(0,-37,w,6,"#a9713a",2)+letras(texto,w/2,-9,w-28,22,W)
-def vino(c1,c2,capa,texto="Vino",h=134,w=44):
-    return w, p(f"M0-4Q0 0 4 0H{w-4}Q{w} 0 {w}-4V-80Q{w}-92 {w/2+8}-98V{-h}H{w/2-8}V-98Q0-92 0-80Z",c1)+p(f"M{w-11} 0H{w-4}Q{w} 0 {w}-4V-80Q{w}-88 {w-11}-93Z",c2)+r(w/2-9,-h-2,18,30,capa,2)+r(0,-70,w,40,"#fff3d6")+letras(texto,w/2,-45,w*.86,20,K)
-def copa(vinoc,w=50):
-    return w, r(8,-5,34,5,G2,2)+r(22.5,-44,5,42,G2)+p("M6-92H44Q50-44 25-42Q0-44 6-92Z",G)+p("M5-72H45Q45-46 25-46Q5-46 5-72Z",vinoc)
-def cerveza(texto):
-    s="".join(f'<g transform="translate({i*38} 0)">{botella(CAFE,CAFE2,A,118,36)[1]}</g>' for i in range(3)); return 114, s+r(-4,-54,122,54,A,3)+r(-4,-54,122,8,A2)+letras(texto,57,-19,108,28,K)
-def plata(textos,h=128,w=62):
-    return w, r(0,-h*.72,w,h*.72,"#e3eef0",7)+r(w-9,-h*.72+4,9,h*.72-8,"#c5d6d9",4)+r(w/2-8,-h*.86,16,h*.18,"#e3eef0")+r(w/2-10,-h,20,19,"#8f9ba0",3)+r(0,-76,w,52,K)+rotulos(textos,w/2,-50,w-12,20,W)
-def refresco(c1,c2,tapa,w=44,h=124):
-    """Botella de refresco, sin marca."""
-    et=letras("Refresco",0,0,50,20,K)
-    return w, p(f"M4 0Q0 0 0-5V-26Q4-31 0-36V-78Q0-94 {w/2-8}-104V{-h+10}H{w/2+8}V-104Q{w}-94 {w}-78V-36Q{w-4}-31 {w}-26V-5Q{w} 0 {w-4} 0Z",c1)+p(f"M{w-9} 0H{w-4}Q{w} 0 {w}-5V-26Q{w-4}-31 {w}-36V-78Q{w}-88 {w-9}-95Z",c2)+r(w/2-10,-h,20,12,tapa,3)+r(0,-90,w,58,W)+f'<g transform="translate({w/2+6} -61) rotate(-90)">{et}</g>'
+def refresco(marca,etiqueta,tinta,tapa,w=48,h=126):
+    c1,c2="#3a1a10","#26100a"
+    return w, p(f"M4 0Q0 0 0-5V-26Q4-31 0-36V-78Q0-94 {w/2-8}-104V{-h+10}H{w/2+8}V-104Q{w}-94 {w}-78V-36Q{w-4}-31 {w}-26V-5Q{w} 0 {w-4} 0Z",c1)+p(f"M{w-9} 0H{w-4}Q{w} 0 {w}-5V-26Q{w-4}-31 {w}-36V-78Q{w}-88 {w-9}-95Z",c2)+r(w/2-10,-h,20,12,tapa,3)+r(0,-91,w,62,etiqueta)+f'<g transform="translate({w/2+6.5} -60) rotate(-90)">{letras(marca,0,0,58,19,tinta)}</g>'
+def caja_pastel(w=122):
+    """Caja de pastel con ventana en la tapa."""
+    return w, p(f"M0-60L16-92H{w-16}L{w}-60Z","#ffe45c")+p(f"M20-66L28-86H{w-28}L{w-20}-66Z","#e9c9c4")+r(0,-60,w,60,A)+r(w-14,-60,14,60,A2)+r(0,-60,w,5,A2)+r(w/2-9,-60,18,60,V)+p(f"M{w/2-9}-60L{w/2-7}-92H{w/2+7}L{w/2+9}-60Z",V2)
+def platos(w=112):
+    """Pila de platos desechables."""
+    return w, "".join(p(f"M{4-(i%2)*2} {-9-i*11}H{w-4+(i%2)*2}Q{w-16} {-1-i*11} {w-28} {-i*11}H28Q16 {-1-i*11} {4-(i%2)*2} {-9-i*11}Z",W if i%2 else "#dcdcdc") for i in range(6))+f'<ellipse cx="{w/2}" cy="-66" rx="{w/2-2}" ry="7" fill="{W}"/><ellipse cx="{w/2}" cy="-66" rx="{w/2-20}" ry="3.6" fill="#dcdcdc"/>'
+def bandejas(w=128):
+    """Bandejas desechables de aluminio, apiladas."""
+    def una(y,f1,f2): return p(f"M6 {y-24}H{w-6}L{w-20} {y}H20Z",f1)+"".join(p(f"M{22+i*15} {y-24}h6l{(3-i)*1.3:g} 24h-5Z",f2) for i in range(6))+r(0,y-29,w,7,"#f4f4f4",3)
+    return w, una(0,"#cfcfcf","#b3b3b3")+una(-31,"#cfcfcf","#b3b3b3")
+def domo_plastico(w=116,h=84):
+    """Domo de plástico para llevar pastel, con base negra."""
+    pliegues="".join(l(f"M{x} -18L{w/2+(x-w/2)*.8:g} {-h+8}","#f3dcd8",3) for x in (24,41,58,75,92))
+    return w, p(f"M7-12L18 {-h}H{w-18}L{w-7}-12Z","#e0b5ae")+pliegues+r(16,-h-5,w-32,8,"#f3dcd8",3)+p(f"M0-13H{w}L{w-8} 0H8Z",K)
 def domo(relleno,ancho,alto,w0):
     """Domo transparente sobre su base."""
     return ancho, p(f"M6-10V{-alto+26}Q6 {-alto} 32 {-alto}H{ancho-32}Q{ancho-6} {-alto} {ancho-6} {-alto+26}V-10Z","#e9c9c4")+f'<g transform="translate({(ancho-w0)/2} -12)">{relleno}</g>'+r(0,-11,ancho,11,K,4)+r(ancho/2-9,-alto-8,18,9,K,3)+l(f"M15-24V{-alto+30}Q15 {-alto+12} 28 {-alto+9}",W,4)
@@ -132,18 +132,15 @@ LECHE=leche("Sula")
 ZAMBOS=churros("Zambos",V,V2,True)
 DORITOS=churros("Doritos",N,N2)
 SEMITAS=semitas("Semitas")
-CERVEZA=cerveza("Salva Vida")
-PLATA=plata(["Ron","Plata"])
-TINTO=vino("#4a1020","#330812",A)
-BLANCO=vino("#b9c96a","#9aab4c",N)
-COLA=refresco("#3a1a10","#26100a",A); NARANJA=refresco(N,N2,V2); LIMA=refresco(V,V2,A)
+COCA=refresco("Coca-Cola",W,R,R2); PEPSI=refresco("Pepsi","#1c4fa0",W,"#1c4fa0")
+CAJA,PLATOS,BANDEJAS,DOMO_PLASTICO=caja_pastel(),platos(),bandejas(),domo_plastico()
 DOMO=domo(pastel(),112,92,76)
 DOMO_CUPCAKE=domo(cupcake(V,V2)[1],86,116,62)
 
 estante("abarroteria",[ARROZ,FRIJOL,CAFE_B,LECHE,aceite(),huevos()],18)
 estante("reposteria",[DOMO,apilar((molde_redondo(),32),(molde_redondo(84),32),(molde_redondo(68),32)),molde_corazon(),DOMO_CUPCAKE,utensilios(),chispas(N),manga()],16)
-estante("golosinas",[ZAMBOS,DORITOS,SEMITAS,COLA,NARANJA,dulcero()],14)
-estante("bebidas",[CERVEZA,TINTO,copa("#8a1c34"),BLANCO,PLATA,ron(),lata(A,A2,82,46)],16)
+estante("golosinas",[ZAMBOS,DORITOS,SEMITAS,COCA,PEPSI,dulcero()],14)
+estante("empaques",[CAJA,PLATOS,BANDEJAS,DOMO_PLASTICO],20)
 
 # Fachada: el toldo del logo sobre los estantes
 def toldo(x0,x1,y0,ya,yb,sang,n=13):
@@ -154,9 +151,9 @@ def toldo(x0,x1,y0,ya,yb,sang,n=13):
     return s+r(t0-8,y0-14,x1-x0-2*sang+16,15,K,7)
 BX,BX1=46,834
 b=r(BX,120,BX1-BX,640,R)+r(BX,120,BX1-BX,152,R2)
-f1=[ARROZ,CAFE_B,FRIJOL,LECHE,aceite(),NARANJA,LIMA,dulcero()]
+f1=[ARROZ,CAFE_B,FRIJOL,LECHE,aceite(),COCA,PEPSI,dulcero()]
 f2=[ZAMBOS,DORITOS,DOMO,utensilios(),molde_corazon(),chispas(V),manga()]
-f3=[CERVEZA,TINTO,BLANCO,PLATA,ron(),paletas(),SEMITAS]
+f3=[SEMITAS,CAJA,PLATOS,BANDEJAS,DOMO_PLASTICO]
 for y,f in ((408,f1),(576,f2),(742,f3)):
     b+=justo(f,BX+34,BX1-34,y)+r(BX,y,BX1-BX,18,W)+(r(BX,y+18,BX1-BX,8,R2) if y<700 else "")
 b+=r(BX-14,120,16,640,K)+r(BX1-2,120,16,640,K)+toldo(4,876,20,170,236,110)
