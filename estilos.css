@@ -110,7 +110,9 @@ section, footer { padding: var(--alto) var(--lado); }
 
 /* Ubicación */
 .ubicacion { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 40px clamp(32px, 5vw, 88px); align-items: center; background: var(--naranja); }
-address { margin: 24px 0 30px; max-width: 28em; font-size: 21px; font-style: normal; }
+address, .ruta { max-width: 28em; font-size: 21px; font-style: normal; }
+address { margin-top: 24px; }
+.ruta { margin: 14px 0 30px; font-weight: 600; }
 .croquis { width: 100%; font-family: Rubik, system-ui, sans-serif; }
 figcaption { margin-top: 10px; font-size: 16px; }
 

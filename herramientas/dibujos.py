@@ -107,14 +107,17 @@ def calle(e0,n0,e1,n1,w): return '<path d="M{:.0f} {:.0f}L{:.0f} {:.0f}" stroke=
 def rotulo(e0,e1,n0,n1,lineas,**k):
     x,y=q((e0+e1)/2,(n0+n1)/2); sz=k.get("sz",30); alto=sz*1.08
     return "".join(t(x-(i-(len(lineas)-1)/2)*4,y+sz*.35+(i-(len(lineas)-1)/2)*alto,li,**k) for i,li in enumerate(lineas))
-b=r(325,195,805,430,"#fbc45c")
-b+=lote(-600,-313,-400,-22,V)+calle(-600,0,400,0,46)+calle(0,-300,0,300,46)+calle(-290,-300,-290,300,46)+calle(272,-300,272,-10,40)
-b+="".join(c(x,y,z,V2) for x,y,z in ((368,436,17),(458,450,13),(352,592,22)))
+b=r(350,70,800,530,"#fbc45c")
+b+=lote(-600,-313,-400,-22,V)+calle(-600,0,400,0,46)+calle(0,-300,0,420,46)+calle(-600,285,400,285,46)+calle(-290,-300,-290,420,46)+calle(272,-300,272,420,40)
+b+="".join(c(x,y,z,V2) for x,y,z in ((385,436,17),(462,450,13),(372,588,20)))
 b+=t(417,515,"Parque")+t(413,548,"central")
-for caja_,lineas in (((-196,-25,-108,-25),["Alutech"]),((-196,-25,54,146),["Mi Tienda","Natural"]),((25,248,152,232),["Clínica Dental","Los Valles"])):
+for caja_,lineas in (((-196,-25,-108,-25),["Alutech"]),((-196,-25,54,146),["Mi Tienda","Natural"]),((-196,-25,168,258),["La Casa de","la Abuela"]),((25,248,152,232),["Clínica Dental","Los Valles"])):
     b+=lote(*caja_,W)+rotulo(*caja_,lineas)
-b+=lote(25,248,54,146,K)+rotulo(62,248,54,146,["Donde Vivi"],sz=31,f=A,w=800)
-x0,y0=q(-290,0);x1,y1=q(0,0);x2,y2=q(0,92)
-b+=l(f"M{x0:.0f} {y0:.0f}L{x1:.0f} {y1:.0f}L{x2:.0f} {y2:.0f}",R,8,' stroke-dasharray="1 19"')
-x,y=q(48,72); b+=f'<g transform="translate({x:.0f} {y:.0f}) scale(.3)">'+p("M0 0C-27-64-88-104-88-172a88 88 0 1 1 176 0C88-104 27-64 0 0Z",R)+c(0,-172,46,W)+'</g>'
-(IMG/"croquis.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="325 195 805 430">{b}</svg>\n',encoding="utf-8")
+b+=lote(25,248,54,146,K)+rotulo(66,248,54,146,["Donde Vivi"],sz=31,f=A,w=800)
+# Ruta en carro: la vuelta por La Casa de la Abuela, porque por Alutech es contravía
+ruta=[q(-290,30),q(-290,285),q(0,285),q(0,134)]
+b+=l("M"+"L".join(f"{x:.0f} {y:.0f}" for x,y in ruta),R,8,' stroke-dasharray="1 19"')
+def flecha(e,n,giro): x,y=q(e,n); return f'<path transform="translate({x:.0f} {y:.0f}) rotate({giro})" d="M-13-15L15 0L-13 15Z" fill="{R}" stroke="{W}" stroke-width="5" paint-order="stroke"/>'
+b+=flecha(-290,150,-79)+flecha(-145,285,7)+flecha(-3,112,101)
+x,y=q(58,72); b+=f'<g transform="translate({x:.0f} {y:.0f}) scale(.3)">'+p("M0 0C-27-64-88-104-88-172a88 88 0 1 1 176 0C88-104 27-64 0 0Z",R)+c(0,-172,46,W)+'</g>'
+(IMG/"croquis.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="350 70 800 530">{b}</svg>\n',encoding="utf-8")
