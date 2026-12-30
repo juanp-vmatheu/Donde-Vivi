@@ -1,6 +1,7 @@
-"""Genera los dibujos del sitio (img/tienda.svg, img/estante-*.svg, img/croquis.svg).
+"""Genera los dibujos del sitio: img/tienda.svg, y los estantes y el croquis dentro de index.html (se animan por partes).
 Uso: pip install fonttools brotli && python3 herramientas/dibujos.py
 Las marcas de los empaques son las que Juan Pablo confirmó que venden. Van con la letra de la página, no con su logo."""
+import re
 from pathlib import Path
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -122,8 +123,13 @@ def justo(items,x0,x1,y):
     gap=(x1-x0-sum(i[0] for i in items))/(len(items)-1); assert gap>3,gap; return fila(items,x0,y,gap)[0]
 def svg(n,w,h,b): (IMG/n).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}">{b}</svg>\n',encoding="utf-8")
 
+def en_pagina(n,caja,b):
+    """Reemplaza el dibujo de <svg data-dibujo="n"> en index.html, sin tocar el resto."""
+    f=IMG.parent/"index.html"; h=f.read_text(encoding="utf-8")
+    h,k=re.subn(rf'(<svg data-dibujo="{n}"[^>]*?)(?: viewBox="[^"]*")?>.*?</svg>',lambda m:f'{m[1]} viewBox="{caja}">{b}</svg>',h,flags=re.S); assert k==1,(n,k)
+    f.write_text(h,encoding="utf-8")
 def estante(n,items,gap=14,alto=150):
-    b,x=fila(items,6,alto,gap); svg(f"estante-{n}.svg",x+6,alto,b)
+    b,x=fila(items,6,alto,gap); en_pagina(n,f"0 0 {x+6:g} {alto:g}",b)
 
 ARROZ=grano(["Arroz","Progreso"],V,V2,["#e8d3a2","#dcc48c"])
 FRIJOL=grano(["Frijoles","Naturas"],A,A2,["#8c2f1c","#6e2213"])
@@ -160,8 +166,7 @@ b+=r(BX-14,120,16,640,K)+r(BX1-2,120,16,640,K)+toldo(4,876,20,170,236,110)
 svg("tienda.svg",880,760,b)
 
 # Croquis de la ubicación, trazado sobre la vista de Google Maps con el norte arriba. Los locales van
-# más grandes que en la realidad. El texto usa la fuente de la página: copiar el resultado dentro de
-# <figure> en index.html.
+# más grandes que en la realidad. El texto usa la fuente de la página.
 def t(x,y,s,sz=30,f=K,w=600,giro=7): return f'<text transform="translate({x:g} {y:g}) rotate({giro})" font-size="{sz}" font-weight="{w}" fill="{f}" text-anchor="middle">{s}</text>'
 CX,CY=822,441                                      # cruce de Alutech
 def q(e,n): return CX+e+.2*n, CY+.124*e-n          # este y norte, medidos desde el cruce
@@ -177,13 +182,14 @@ b+=t(417,515,"Parque")+t(413,548,"central")
 for caja_,lineas in (((-196,-25,-108,-25),["Alutech"]),((-196,-25,54,146),["Mi Tienda","Natural"]),((-196,-25,168,258),["La Casa de","la Abuela"]),((25,248,152,232),["Clínica Dental","Los Valles"])):
     b+=lote(*caja_,W)+rotulo(*caja_,lineas)
 b+=lote(25,248,54,146,K)+rotulo(70,248,54,146,["Donde Vivi"],sz=31,f=A,w=800)
+def flecha(e,n,giro,color=R): x,y=q(e,n); return f'<path class="flecha" transform="translate({x:.0f} {y:.0f}) rotate({giro})" d="M-13-15L15 0L-13 15Z" fill="{color}" stroke="{W}" stroke-width="5" paint-order="stroke"/>'
+def camino(puntos): return "M"+"L".join(f"{x:.0f} {y:.0f}" for x,y in puntos)
 # Ruta en carro: la vuelta por La Casa de la Abuela, porque por Alutech es contravía
-ruta=[q(-290,30),q(-290,285),q(0,285),q(0,134)]
-b+=l("M"+"L".join(f"{x:.0f} {y:.0f}" for x,y in ruta),R,9)
-# Ruta a pie: directo por la esquina de Alutech
-pie=[q(-250,0),q(0,0),q(0,58)]
-b+=l("M"+"L".join(f"{x:.0f} {y:.0f}" for x,y in pie),K,9,' stroke-dasharray="1 17"')
-def flecha(e,n,giro,color=R): x,y=q(e,n); return f'<path transform="translate({x:.0f} {y:.0f}) rotate({giro})" d="M-13-15L15 0L-13 15Z" fill="{color}" stroke="{W}" stroke-width="5" paint-order="stroke"/>'
-b+=flecha(-290,150,-79)+flecha(-145,285,7)+flecha(-3,120,101)+flecha(0,70,-79,K)
-x,y=q(58,72); b+=f'<g transform="translate({x:.0f} {y:.0f}) scale(.27)">'+p("M0 0C-27-64-88-104-88-172a88 88 0 1 1 176 0C88-104 27-64 0 0Z",R)+c(0,-172,46,W)+'</g>'
-(IMG/"croquis.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="350 70 800 530">{b}</svg>\n',encoding="utf-8")
+carro=camino([q(-290,30),q(-290,285),q(0,285),q(0,134)])
+b+='<g data-ruta="carro">'+l(carro,R,9,' class="trazo" pathLength="1"')+flecha(-290,150,-79)+flecha(-145,285,7)+flecha(-3,120,101)+'</g>'
+# Ruta a pie: directo por la esquina de Alutech. La máscara permite dibujar poco a poco una línea de puntos
+pie=camino([q(-250,0),q(0,0),q(0,58)])
+b+='<mask id="paso" maskUnits="userSpaceOnUse" x="350" y="70" width="800" height="530">'+l(pie,W,22,' class="trazo" pathLength="1"')+'</mask>'
+b+='<g data-ruta="pie">'+l(pie,K,9,' stroke-dasharray="1 17" mask="url(#paso)"')+flecha(0,70,-79,K)+'</g>'
+x,y=q(58,72); b+=f'<g class="pin" transform="translate({x:.0f} {y:.0f}) scale(.27)">'+p("M0 0C-27-64-88-104-88-172a88 88 0 1 1 176 0C88-104 27-64 0 0Z",R)+c(0,-172,46,W)+'</g>'
+en_pagina("croquis","350 70 800 530",b)
