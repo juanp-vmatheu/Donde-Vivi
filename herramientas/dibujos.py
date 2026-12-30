@@ -1,6 +1,13 @@
 """Genera los dibujos del sitio (img/tienda.svg, img/estante-*.svg, img/croquis.svg).
-Uso: python3 herramientas/dibujos.py"""
+Uso: pip install fonttools brotli && python3 herramientas/dibujos.py [--marcas]
+Con --marcas, los empaques llevan nombres de marcas hondureñas en vez del nombre del producto."""
+import sys
 from pathlib import Path
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+MARCAS = "--marcas" in sys.argv
 IMG = Path(__file__).resolve().parent.parent / "img"
 N,N2,A,A2,R,R2,V,V2,K,W,G,G2 = "#f5a20a","#d98a00","#fbd106","#dcb400","#d6221a","#a81610","#99cc33","#76a61c","#111","#fff","#efefef","#dcdcdc"
 CAFE,CAFE2,VID,VID2,AMB = "#6b3513","#4d240b","#2f6b2f","#214f22","#c9660a"
@@ -61,8 +68,38 @@ def apilar(*it):
     y=0;s="";w=0
     for (q,g),h in it: s+=f'<g transform="translate(0 {-y})">{g}</g>';y+=h;w=max(w,q)
     return w,s
-def six():
-    s="".join(f'<g transform="translate({i*38} 0)">{botella(CAFE,CAFE2,A,118,36)[1]}</g>' for i in range(3)); return 114, s+r(-4,-52,122,52,N,3)+r(-4,-34,122,16,W)
+# Las letras van como trazos, porque una imagen SVG no puede usar la fuente de la página.
+RUBIK = instantiateVariableFont(TTFont(IMG.parent/"fuentes"/"rubik.woff2"),{"wght":800})
+GLIFOS, MAPA = RUBIK.getGlyphSet(), RUBIK.getBestCmap()
+def letras(s,x,y,ancho,alto,f):
+    """Texto centrado en x, con base en y, reducido si no cabe en ancho."""
+    n=[MAPA[ord(k)] for k in s]; total=sum(GLIFOS[g].width for g in n); e=min(alto,ancho/total*RUBIK["head"].unitsPerEm)/RUBIK["head"].unitsPerEm
+    pluma=SVGPathPen(GLIFOS,ntos=lambda v:f"{v:.1f}".rstrip("0").rstrip(".")); px=x-total*e/2
+    for g in n: GLIFOS[g].draw(TransformPen(pluma,(e,0,0,-e,px,y))); px+=GLIFOS[g].width*e
+    return p(pluma.getCommands(),f)
+def nombre(producto,marca): return marca if MARCAS else producto
+def grano(texto,c1,c2,granos,w=100,h=122):
+    """Bolsa con ventana por donde se ven los granos."""
+    q="".join(f'<ellipse cx="{20+(i*17)%62}" cy="{-13-(i//4)*9}" rx="6.5" ry="4.5" fill="{granos[i%len(granos)]}" transform="rotate({(i*37)%60-30} {20+(i*17)%62} {-13-(i//4)*9})"/>' for i in range(16))
+    return w, p(f"M4 0Q-3 {-h/2} 5 {-h+13}L1 {-h}H{w-1}L{w-5} {-h+13}Q{w+3} {-h/2} {w-4} 0Z",c1)+p(f"M{w-17} 0Q{w-10} {-h/2} {w-17} {-h}H{w-1}L{w-5} {-h+13}Q{w+3} {-h/2} {w-4} 0Z",c2)+r(8,-52,w-26,46,W,6)+f'<g transform="translate(-6 0)">{q}</g>'+letras(texto,w*.44,-70,w*.76,30,K)
+def cafe(texto,w=84,h=118):
+    return w, r(0,-h+14,w,h-14,CAFE,4)+r(w-16,-h+14,16,h-14,CAFE2)+p(f"M0 {-h+16}L8 {-h}H{w-8}L{w} {-h+16}Z",CAFE2)+r(0,-78,w,38,A)+letras(texto,w/2,-52,w*.86,26,K)+f'<ellipse cx="{w/2}" cy="-20" rx="10" ry="13" fill="#c98a4b" transform="rotate(25 {w/2} -20)"/>'+l(f"M{w/2+4} -31Q{w/2-6} -20 {w/2-4} -9",CAFE2,3)
+def leche(texto,w=70,h=124):
+    return w, r(0,-h+30,w,h-30,W)+r(w-15,-h+30,15,h-30,G2)+p(f"M0 {-h+31}L12 {-h+8}H{w-12}L{w} {-h+31}Z",G)+r(10,-h,w-20,10,V2)+p(f"M0 0V-44Q{w*.25:g}-56 {w*.5:g}-44T{w}-44V0Z",V)+letras(texto,w*.45,-60,w*.78,25,K)
+def churros(texto,c1,c2,tajadas=False,w=100,h=112):
+    _,base=bolsa(c1,c2,w,h); base=base[:base.index("<ellipse")]
+    return w, base+r(1,-78,w-2,34,W)+letras(texto,w/2,-54,w*.88,26,K)+"".join(f'<ellipse cx="{x}" cy="-20" rx="11" ry="6" fill="{A}" transform="rotate(-20 {x} -20)"/>' if tajadas else p(f"M{x-9} -13l9-15l9 15Z",N) for x in (26,48,70))+'</g>'
+def rosquillas(texto,w=104,h=104):
+    a="".join(f'<circle cx="{21+(i%4)*21}" cy="{-17-(i//4)*20}" r="8" fill="none" stroke="#d99a3f" stroke-width="7"/>' for i in range(8))
+    return w, r(0,-h+18,w,h-18,G,12)+a+p(f"M14 {-h+20}Q{w/2} {-h+8} {w-14} {-h+20}L{w-8} {-h}H8Z",G2)+r(w/2-20,-h+13,40,8,V2,4)+r(0,-80,w,30,A)+letras(texto,w/2,-59,w*.88,24,K)
+def vino(c1,c2,capa,texto="Vino",h=134,w=44):
+    return w, p(f"M0-4Q0 0 4 0H{w-4}Q{w} 0 {w}-4V-80Q{w}-92 {w/2+8}-98V{-h}H{w/2-8}V-98Q0-92 0-80Z",c1)+p(f"M{w-11} 0H{w-4}Q{w} 0 {w}-4V-80Q{w}-88 {w-11}-93Z",c2)+r(w/2-9,-h-2,18,30,capa,2)+r(0,-70,w,40,"#fff3d6")+letras(texto,w/2,-45,w*.86,20,K)
+def copa(vinoc,w=50):
+    return w, r(8,-5,34,5,G2,2)+r(22.5,-44,5,42,G2)+p("M6-92H44Q50-44 25-42Q0-44 6-92Z",G)+p("M5-72H45Q45-46 25-46Q5-46 5-72Z",vinoc)
+def cerveza(texto):
+    s="".join(f'<g transform="translate({i*38} 0)">{botella(CAFE,CAFE2,A,118,36)[1]}</g>' for i in range(3)); return 114, s+r(-4,-54,122,54,A,3)+r(-4,-54,122,8,A2)+letras(texto,57,-19,108,28,K)
+def guaro(texto,h=126,w=60):
+    return w, r(0,-h*.72,w,h*.72,"#e3eef0",7)+r(w-11,-h*.72+4,11,h*.72-8,"#c5d6d9",4)+r(w/2-8,-h*.86,16,h*.18,"#e3eef0")+r(w/2-10,-h,20,19,V2,3)+r(0,-68,w,38,A)+letras(texto,w/2,-44,w*.88,20,K)
 def fila(items,x0,y,gap):
     s="";x=x0
     for w,g in items: s+=f'<g transform="translate({x:g} {y:g})">{g}</g>';x+=w+gap
@@ -74,10 +111,21 @@ def svg(n,w,h,b): (IMG/n).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" v
 def estante(n,items,gap=14,alto=150):
     b,x=fila(items,6,alto,gap); svg(f"estante-{n}.svg",x+6,alto,b)
 
-estante("abarroteria",[espiga(V,V2),espiga(N,N2),apilar((lata(V,V2,56),62),(lata(N,N2,56),62)),aceite(),aceite(),caja(A,A2),huevos(),frasco(N,N2,K)])
+ARROZ=grano(nombre("Arroz","Progreso"),V,V2,["#fff8e6","#f0e2c0"])
+FRIJOL=grano("Frijoles",A,A2,["#8c2f1c","#6e2213"])
+CAFE_B=cafe(nombre("Café","Café Oro"))
+LECHE=leche(nombre("Leche","Sula"))
+TAJADITAS=churros(nombre("Tajaditas","Zambos"),V,V2,True)
+CHURROS=churros(nombre("Churros","Ranchitas"),A,A2)
+CERVEZA=cerveza(nombre("Cerveza","Salva Vida"))
+GUARO=guaro(nombre("Guaro","Yuscarán"))
+TINTO=vino("#4a1020","#330812",A)
+BLANCO=vino("#b9c96a","#9aab4c",N)
+
+estante("abarroteria",[ARROZ,FRIJOL,CAFE_B,LECHE,aceite(),huevos()],16)
 estante("reposteria",[molde(),utensilios(),chispas(N),chispas(V),cupcake(V,V2),cupcake(N,N2),manga(),rodillo()])
-estante("golosinas",[dulcero(),bolsa(A,A2),bolsa(V,V2),paletas(),apilar((barra(N,N2),34),(barra(V,V2),34),(barra(A,A2),34))])
-estante("bebidas",[six(),botella(VID,VID2,A),ron(),botella(CAFE,CAFE2,N),lata(A,A2,82,46),lata(V,V2,82,46)])
+estante("golosinas",[TAJADITAS,CHURROS,rosquillas("Rosquillas"),paletas(),dulcero()],12)
+estante("bebidas",[CERVEZA,TINTO,copa("#8a1c34"),BLANCO,GUARO,ron(),lata(A,A2,82,46)],14)
 
 # Fachada: el toldo del logo sobre los estantes
 def toldo(x0,x1,y0,ya,yb,sang,n=13):
@@ -88,9 +136,9 @@ def toldo(x0,x1,y0,ya,yb,sang,n=13):
     return s+r(t0-8,y0-14,x1-x0-2*sang+16,15,K,7)
 BX,BX1=46,834
 b=r(BX,120,BX1-BX,640,R)+r(BX,120,BX1-BX,152,R2)
-f1=[caja(N,N2),espiga(V,V2),lata(A,A2),lata(A,A2),frasco(N,N2,K),aceite(),aceite(),dulcero(),bolsa(V,V2)]
-f2=[bolsa(A,A2),bolsa(N,N2),utensilios(),chispas(V),cupcake(V,V2),molde(),manga(),espiga(N,N2),lata(V,V2)]
-f3=[six(),botella(VID,VID2,A),ron(),paletas(),huevos(),caja(A,A2),frasco(V,V2,K),lata(N,N2)]
+f1=[ARROZ,CAFE_B,lata(A,A2),FRIJOL,LECHE,aceite(),dulcero()]
+f2=[TAJADITAS,CHURROS,utensilios(),chispas(V),cupcake(V,V2),molde(),manga()]
+f3=[CERVEZA,TINTO,BLANCO,ron(),paletas(),huevos(),rosquillas("Rosquillas"),lata(N,N2)]
 for y,f in ((408,f1),(576,f2),(742,f3)):
     b+=justo(f,BX+34,BX1-34,y)+r(BX,y,BX1-BX,18,W)+(r(BX,y+18,BX1-BX,8,R2) if y<700 else "")
 b+=r(BX-14,120,16,640,K)+r(BX1-2,120,16,640,K)+toldo(4,876,20,170,236,110)
