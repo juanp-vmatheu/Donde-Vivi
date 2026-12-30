@@ -24,7 +24,8 @@ function estado(ahora) {
 const letrero = document.querySelector("[data-estado]");
 function actualizar() {
   const { abierto, texto } = estado(new Date());
-  letrero.textContent = texto;
+  // La hora no se parte entre dos líneas
+  letrero.textContent = texto.replace(/(\d) ([ap])\. m\./, "$1\u00a0$2.\u00a0m.");
   letrero.classList.toggle("abierto", abierto);
   letrero.classList.toggle("cerrado", !abierto);
 }

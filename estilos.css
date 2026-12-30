@@ -154,10 +154,12 @@ figcaption { margin-top: 10px; font-size: 16px; }
 @media (max-width: 560px) {
   body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); background: var(--negro); }
   main { background: #fff; }
-  .barra { height: 64px; gap: 14px; }
-  .marca img { width: 97px; height: 48px; }
-  .barra nav { gap: 14px; font-size: 16px; }
-  .barra nav a:first-child { display: none; }
+  /* El logo va arriba y el menú abajo; al bajar, solo el menú queda fijo */
+  html { scroll-padding-top: 48px; }
+  .barra { top: -64px; flex-direction: column; justify-content: flex-start; gap: 0; height: 112px; }
+  .marca { display: flex; align-items: center; height: 64px; }
+  .marca img { width: 109px; height: 54px; }
+  .barra nav { align-self: stretch; justify-content: space-between; gap: 4px; font-size: clamp(15px, 4.4vw, 17px); }
   .inicio .botones { display: none; } /* los mismos botones están fijos abajo */
   .accesos {
     position: fixed; inset: auto 0 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
