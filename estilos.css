@@ -95,7 +95,7 @@ section, footer { padding: var(--alto) var(--lado); }
 .lista form { display: grid; gap: 12px; }
 .lista label { font-size: 20px; font-weight: 600; }
 .lista textarea {
-  width: 100%; min-height: 190px; padding: 16px 18px; border: 2px solid var(--negro); border-radius: 12px;
+  width: 100%; min-height: 150px; padding: 16px 18px; border: 2px solid var(--negro); border-radius: 12px;
   background: #fff; color: var(--negro); caret-color: var(--rojo); font: 400 20px/1.6 Rubik, system-ui, sans-serif; resize: vertical;
 }
 .lista textarea::placeholder { color: #5f5f5f; opacity: 1; }

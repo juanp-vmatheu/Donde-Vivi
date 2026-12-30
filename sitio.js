@@ -31,11 +31,10 @@ function actualizar() {
 actualizar();
 setInterval(actualizar, 60_000);
 
-// Arma el mensaje de la lista. Sin JavaScript, el formulario igual abre WhatsApp.
+// Arma el mensaje de la lista. Si está vacía, abre WhatsApp con un saludo. Sin JavaScript, el formulario igual abre WhatsApp.
 document.querySelector("[data-lista]").addEventListener("submit", (evento) => {
   evento.preventDefault();
   const lista = evento.target.elements.text.value.trim();
-  if (!lista) return;
-  const mensaje = encodeURIComponent(`Hola, busco esto:\n${lista}`);
+  const mensaje = encodeURIComponent(lista ? `Hola, busco esto:\n${lista}` : "Hola, tengo una consulta.");
   window.location.href = `https://wa.me/50432082891?text=${mensaje}`;
 });
