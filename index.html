@@ -2,111 +2,138 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Donde Vivi</title>
-<meta name="description" content="Abarrotería, repostería, golosinas, bebidas y agentes bancarios. Abierto de lunes a sábado, de 8:30 a. m. a 6:00 p. m.">
-<meta name="theme-color" content="#111111">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Donde Vivi | Abarrotería, repostería y agentes bancarios</title>
+<meta name="description" content="Abarrotería, ingredientes para repostería, golosinas, bebidas y agentes bancarios. Dos cuadras abajo del parque central. Lunes a sábado, 8:30 a. m. a 6:00 p. m.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_HN">
+<meta property="og:title" content="Donde Vivi. De todo un poco...">
+<meta property="og:description" content="Abarrotería, repostería, golosinas, bebidas y agentes bancarios. Lunes a sábado, 8:30 a. m. a 6:00 p. m.">
+<meta property="og:image" content="https://dondevivi.pages.dev/img/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icono.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="preload" href="fuentes/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
+<script src="sitio.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GroceryStore",
+  "name": "Donde Vivi",
+  "slogan": "De todo un poco...",
+  "telephone": "+50432082891",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2 cuadras abajo del parque central, calle de la municipalidad, esquina opuesta a Alutech",
+    "addressCountry": "HN"
+  },
+  "hasMap": "https://maps.app.goo.gl/CTd9dmhFMSrAzpYa9",
+  "sameAs": ["https://www.instagram.com/donde_vivi_oficial"],
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "08:30",
+    "closes": "18:00"
+  }
+}
+</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
-<header>
-  <a class="marca" href="#inicio">Donde Vivi</a>
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="img/logo-barra.webp" width="442" height="220" alt="Donde Vivi, ir al inicio"></a>
   <nav aria-label="Secciones">
     <a href="#productos">Productos</a>
+    <a href="#bancos">Bancos</a>
     <a href="#ubicacion">Ubicación</a>
     <a href="#horario">Horario</a>
-    <a href="#contacto">Contacto</a>
   </nav>
 </header>
 
 <main id="contenido">
   <section class="inicio" id="inicio">
-    <div class="toldo" aria-hidden="true"></div>
-    <div class="ancho">
-      <div class="rotulo">
-        <picture>
-          <source srcset="img/logo.webp" type="image/webp">
-          <img src="img/logo.png" width="900" height="879" alt="Logo de Donde Vivi: un toldo naranja y blanco sobre el nombre del negocio">
-        </picture>
+    <div class="saludo">
+      <h1>De todo un poco, a dos cuadras del parque central</h1>
+      <p class="intro">Abarrotería, ingredientes para repostería, golosinas, bebidas y agentes bancarios.</p>
+      <div class="botones">
+        <a class="boton lleno" href="https://wa.me/50432082891">Escribir por WhatsApp</a>
+        <a class="boton" href="https://maps.app.goo.gl/CTd9dmhFMSrAzpYa9">Cómo llegar</a>
       </div>
-      <div class="saludo">
-        <h1>Encuéntralo Donde Vivi</h1>
-        <p>Somos un negocio familiar. Pasa por el local o escríbenos y te ayudamos a encontrar lo que buscas.</p>
-        <div class="botones">
-          <a class="boton rojo" href="https://wa.me/50432082891">Escríbenos por WhatsApp</a>
-          <a class="boton" href="https://maps.app.goo.gl/CTd9dmhFMSrAzpYa9">Cómo llegar</a>
-        </div>
-      </div>
+      <p class="estado" data-estado>Lunes a sábado, 8:30 a. m. a 6:00 p. m.</p>
     </div>
+    <img class="tienda" src="img/tienda.svg" width="880" height="760" alt="" fetchpriority="high">
   </section>
 
   <section class="productos" id="productos">
-    <div class="ancho">
-      <h2>Qué vendemos</h2>
-      <p>Si no ves lo que necesitas, pregúntanos.</p>
-      <ul class="estante">
-        <li><img src="img/abarroteria.svg" width="160" height="120" alt=""><h3>Abarrotería</h3></li>
-        <li><img src="img/reposteria.svg" width="160" height="120" alt=""><h3>Repostería</h3><p>Ingredientes y utilidades</p></li>
-        <li><img src="img/golosinas.svg" width="160" height="120" alt=""><h3>Golosinas y snacks</h3></li>
-        <li><img src="img/bebidas.svg" width="160" height="120" alt=""><h3>Bebidas alcohólicas</h3><p>Solo para mayores de 18 años</p></li>
-      </ul>
-      <div class="bancos">
-        <h3>Agentes bancarios</h3>
-        <ul>
-          <li>BAC Credomatic</li>
-          <li>BanPais</li>
-          <li>Ficohsa</li>
-        </ul>
-      </div>
-    </div>
+    <h2>Esto encuentras en la tienda</h2>
+    <ul class="mueble">
+      <li class="abarroteria"><img src="img/estante-abarroteria.svg" alt="" loading="lazy"><h3>Abarrotería</h3></li>
+      <li class="golosinas"><img src="img/estante-golosinas.svg" alt="" loading="lazy"><h3>Golosinas y snacks</h3></li>
+      <li class="reposteria"><img src="img/estante-reposteria.svg" alt="" loading="lazy"><h3>Repostería <span>Ingredientes y utilidades</span></h3></li>
+      <li class="bebidas"><img src="img/estante-bebidas.svg" alt="" loading="lazy"><h3>Bebidas alcohólicas <span>Solo para mayores de 18 años</span></h3></li>
+    </ul>
   </section>
 
-  <div class="visita">
-    <section class="ubicacion" id="ubicacion">
-      <svg class="pin" viewBox="0 0 176 260" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M88 0C38 0 0 38 0 88c0 60 50 100 77 164 4 10 18 10 22 0 27-64 77-104 77-164C176 38 138 0 88 0Zm0 35a53 53 0 1 1 0 106 53 53 0 0 1 0-106Z"/></svg>
-      <div>
-        <h2>Ubicación</h2>
-        <address>
-          <p>2 cuadras abajo del parque central, en la calle de la municipalidad.</p>
-          <p>Esquina opuesta a Alutech, al par de Clínica Dental Los Valles y frente a Mi Tienda Natural.</p>
-        </address>
-        <a class="boton" href="https://maps.app.goo.gl/CTd9dmhFMSrAzpYa9">Abrir el mapa</a>
-      </div>
-    </section>
-
-    <section class="horario" id="horario">
-      <h2>Horario</h2>
-      <dl>
-        <div><dt>Lunes a sábado</dt><dd>8:30 a. m. a 6:00 p. m.</dd></div>
-        <div><dt>Domingo</dt><dd>Cerrado</dd></div>
-      </dl>
-    </section>
-  </div>
-
-  <section class="contacto" id="contacto">
-    <div class="ancho">
-      <div>
-        <h2>Contacto</h2>
-        <p>¿Buscas algo en particular? Pregúntanos antes de venir.</p>
-      </div>
-      <dl>
-        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/50432082891">+504 3208-2891</a></dd></div>
-        <div><dt>Teléfono</dt><dd><a href="tel:+50432082891">+504 3208-2891</a></dd></div>
-        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/donde_vivi_oficial">@donde_vivi_oficial</a></dd></div>
-      </dl>
+  <section class="lista" id="lista">
+    <div>
+      <h2>Pregunta antes de venir</h2>
+      <p>Escribe lo que buscas. Se abre WhatsApp con tu lista para que la envíes, y te decimos qué tenemos.</p>
     </div>
+    <form data-lista action="https://wa.me/50432082891" method="get">
+      <label for="pedido">Tu lista</label>
+      <textarea id="pedido" name="text" rows="5" required placeholder="Una cosa por línea"></textarea>
+      <button class="boton lleno" type="submit">Pasar la lista a WhatsApp</button>
+    </form>
+  </section>
+
+  <section class="bancos" id="bancos">
+    <h2>También somos agente bancario</h2>
+    <ul>
+      <li>BAC Credomatic</li>
+      <li>BanPaís</li>
+      <li>Ficohsa</li>
+    </ul>
+    <p>Para saber qué trámites puedes hacer aquí, <a href="https://wa.me/50432082891?text=Hola%2C%20tengo%20una%20consulta%20sobre%20el%20agente%20bancario.">pregúntanos por WhatsApp</a>.</p>
+  </section>
+
+  <section class="ubicacion" id="ubicacion">
+    <div>
+      <h2>Estamos en la esquina opuesta a Alutech</h2>
+      <address>Dos cuadras abajo del parque central, en la calle de la municipalidad. Al par de Clínica Dental Los Valles y frente a Mi Tienda Natural.</address>
+      <a class="boton lleno" href="https://maps.app.goo.gl/CTd9dmhFMSrAzpYa9">Abrir en Google Maps</a>
+    </div>
+    <figure>
+      <svg class="croquis" role="img" aria-label="Croquis: desde el parque central, dos cuadras abajo por la calle de la municipalidad. Donde Vivi queda en la esquina opuesta a Alutech, al par de Clínica Dental Los Valles y frente a Mi Tienda Natural." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 720"><rect x="0" y="0" width="560" height="720" fill="#fff" rx="10"/><rect x="0" y="188" width="240" height="120" fill="#fbc45c" rx="6"/><rect x="0" y="360" width="240" height="130" fill="#fbc45c" rx="6"/><rect x="0" y="542" width="240" height="178" fill="#fbc45c" rx="6"/><rect x="306" y="188" width="254" height="120" fill="#fbc45c" rx="6"/><rect x="306" y="360" width="254" height="130" fill="#fbc45c" rx="6"/><rect x="306" y="542" width="254" height="178" fill="#fbc45c" rx="6"/><rect x="0" y="0" width="560" height="136" fill="#99cc33" rx="6"/><circle cx="44" cy="42" r="24" fill="#76a61c"/><circle cx="98" cy="96" r="18" fill="#76a61c"/><circle cx="500" cy="50" r="28" fill="#76a61c"/><circle cx="452" cy="100" r="16" fill="#76a61c"/><text x="280" y="78" font-size="31" font-weight="700" fill="#111" text-anchor="middle">Parque central</text><path d="M254 160V512H300" fill="none" stroke="#d6221a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 17"/><text x="0" y="0" font-size="22" font-weight="500" fill="#111" text-anchor="middle" transform="translate(280 336) rotate(90)">Calle de la municipalidad</text><rect x="116" y="402" width="124" height="88" fill="#fff" rx="6"/><text x="178" y="455" font-size="25" font-weight="600" fill="#111" text-anchor="middle">Alutech</text><rect x="62" y="542" width="178" height="108" fill="#fff" rx="6"/><text x="151" y="590" font-size="25" font-weight="600" fill="#111" text-anchor="middle">Mi Tienda</text><text x="151" y="620" font-size="25" font-weight="600" fill="#111" text-anchor="middle">Natural</text><rect x="434" y="542" width="126" height="108" fill="#fff" rx="6"/><text x="497" y="580" font-size="22" font-weight="600" fill="#111" text-anchor="middle">Clínica</text><text x="497" y="606" font-size="22" font-weight="600" fill="#111" text-anchor="middle">Dental Los</text><text x="497" y="632" font-size="22" font-weight="600" fill="#111" text-anchor="middle">Valles</text><rect x="306" y="542" width="122" height="108" fill="#111" rx="6"/><text x="367" y="604" font-size="29" font-weight="800" fill="#fbd106" text-anchor="middle">Donde</text><text x="367" y="635" font-size="29" font-weight="800" fill="#fbd106" text-anchor="middle">Vivi</text><g transform="translate(367 568) scale(.44)"><path d="M0 0C-27-64-88-104-88-172a88 88 0 1 1 176 0C88-104 27-64 0 0Z" fill="#d6221a"/><circle cx="0" cy="-172" r="46" fill="#fff"/></g></svg>
+      <figcaption>Croquis de referencia, sin escala.</figcaption>
+    </figure>
+  </section>
+
+  <section class="horario" id="horario">
+    <h2>Horario</h2>
+    <dl>
+      <div><dt>Lunes a sábado</dt><dd>8:30 a. m. a 6:00 p. m.</dd></div>
+      <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+    </dl>
+    <p>Si es feriado, escríbenos antes de venir.</p>
   </section>
 </main>
 
-<footer>
-  <p>Donde Vivi. De todo un poco...</p>
-  <a href="#inicio">Volver arriba</a>
+<footer class="contacto" id="contacto">
+  <h2>Llámanos o escríbenos</h2>
+  <a class="numero" href="tel:+50432082891">+504 3208-2891</a>
+  <ul>
+    <li><a href="https://wa.me/50432082891">WhatsApp</a></li>
+    <li><a href="https://www.instagram.com/donde_vivi_oficial">Instagram</a></li>
+    <li><a href="#inicio">Volver arriba</a></li>
+  </ul>
 </footer>
+
+<div class="accesos">
+  <a class="boton lleno" href="https://wa.me/50432082891">WhatsApp</a>
+  <a class="boton" href="https://maps.app.goo.gl/CTd9dmhFMSrAzpYa9">Cómo llegar</a>
+</div>
 </body>
 </html>

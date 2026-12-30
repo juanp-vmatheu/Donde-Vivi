@@ -1,0 +1,113 @@
+"""Genera los dibujos del sitio (img/tienda.svg, img/estante-*.svg, img/croquis.svg).
+Uso: python3 herramientas/dibujos.py"""
+from pathlib import Path
+IMG = Path(__file__).resolve().parent.parent / "img"
+N,N2,A,A2,R,R2,V,V2,K,W,G,G2 = "#f5a20a","#d98a00","#fbd106","#dcb400","#d6221a","#a81610","#99cc33","#76a61c","#111","#fff","#efefef","#dcdcdc"
+CAFE,CAFE2,VID,VID2,AMB = "#6b3513","#4d240b","#2f6b2f","#214f22","#c9660a"
+
+def r(x,y,w,h,f,rx=0): return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{f}"'+(f' rx="{rx:g}"' if rx else '')+'/>'
+def p(d,f): return f'<path d="{d}" fill="{f}"/>'
+def l(d,c,w,x=""): return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"{x}/>'
+def c(x,y,q,f): return f'<circle cx="{x:g}" cy="{y:g}" r="{q:g}" fill="{f}"/>'
+
+# Cada artículo se apoya en y=0 y crece hacia arriba. Devuelve (ancho, svg).
+def lata(c1,c2,h=74,w=54):
+    return w, r(0,-h,w,h,c1,5)+r(w*.72,-h+4,w*.28,h-8,c2)+r(0,-h*.7,w,h*.4,W)+c(w/2,-h/2,h*.12,c1)+r(-1,-h-3,w+2,8,G2,3)+r(-1,-6,w+2,7,G2,3)
+def saco(c1,c2,w=84,h=112):
+    return w, p(f"M4 0Q-4 {-h*.5:g} 6 {-h+14}L2 {-h}H{w-2}L{w-6} {-h+14}Q{w+4} {-h*.5:g} {w-4} 0Z",W)+p(f"M{w*.74:g} 0Q{w*.84:g} {-h*.5:g} {w*.74:g} {-h}H{w-2}L{w-6} {-h+14}Q{w+4} {-h*.5:g} {w-4} 0Z",G2)+p(f"M1 {-h*.66:g}H{w-1}V{-h*.22:g}H1Z",c1)+p(f"M{w*.77:g} {-h*.66:g}H{w-1}V{-h*.22:g}H{w*.77:g}Z",c2)+l(f"M8 {-h+12}H{w-8}",c1,4)
+def espiga(c1,c2):
+    w,s=saco(c1,c2); return w, s+l("M36-32V-66",W,4)+"".join(l(f"M36{-38-i*10}l-9-7M36{-38-i*10}l9-7",W,5) for i in range(3))
+def bolsa(c1,c2,w=78,h=100):
+    z="".join(f"L{w*i/8:g} {-h-(5 if i%2 else 0)}" for i in range(9)); b="".join(f"L{w-w*i/8:g} {5 if i%2 else 0}" for i in range(9))
+    return w, '<g transform="translate(0 -5)">'+p(f"M0 {-h}{z}L{w-5} {-h+16}Q{w+5} {-h/2:g} {w-5} -12L{w} 0{b}L5 -12Q-5 {-h/2:g} 5 {-h+16}Z",c1)+p(f"M{w*.72:g} {-h+16}H{w-5}Q{w+5} {-h/2:g} {w-5} -12H{w*.72:g}Q{w*.85:g} {-h/2:g} {w*.72:g} {-h+16}Z",c2)+f'<ellipse cx="{w*.46:g}" cy="{-h*.5:g}" rx="{w*.34:g}" ry="{h*.2:g}" fill="{W}"/>'+l(f"M{w*.28:g} {-h*.47:g}q{w*.18:g} {-h*.13:g} {w*.36:g} 0",N,7)+'</g>'
+def frasco(c1,c2,tapa,h=78,w=58):
+    return w, r(0,-h+12,w,h-12,G,10)+r(4,-h+26,w-8,h-30,c1,7)+r(w*.72,-h+26,w*.28-4,h-30,c2,5)+r(4,-h,w-8,16,tapa,4)+r(8,-h*.5,w-22,h*.26,W,3)
+def botella(c1,c2,et,h=136,w=42):
+    k=w*.17
+    return w, p(f"M0-4Q0 0 4 0H{w-4}Q{w} 0 {w}-4V{-h*.54:g}Q{w} {-h*.66:g} {w/2+k:g} {-h*.74:g}V{-h}H{w/2-k:g}V{-h*.74:g}Q0 {-h*.66:g} 0 {-h*.54:g}Z",c1)+p(f"M{w*.72:g} 0H{w-4}Q{w} 0 {w}-4V{-h*.54:g}Q{w} {-h*.62:g} {w*.72:g} {-h*.68:g}Z",c2)+r(0,-h*.48,w,h*.28,W)+r(0,-h*.42,w,h*.16,et)+r(w/2-k-2,-h-5,2*k+4,12,et,2)
+def ron(h=128,w=58):
+    return w, r(0,-h*.7,w,h*.7,AMB,7)+r(w*.74,-h*.7+5,w*.26,h*.7-10,"#a34f05")+r(w/2-9,-h*.86,18,h*.2,AMB)+r(w/2-12,-h,24,20,K,3)+r(7,-h*.55,w-14,h*.38,A)+r(13,-h*.46,w-26,6,R)+r(13,-h*.36,w-26,6,K)
+def aceite(h=122,w=52):
+    return w, p(f"M0-5Q0 0 5 0H{w-5}Q{w} 0 {w}-5V{-h*.6:g}Q{w} {-h*.76:g} {w*.66:g} {-h*.84:g}V{-h*.9:g}H{w*.34:g}V{-h*.84:g}Q0 {-h*.76:g} 0 {-h*.6:g}Z",A)+p(f"M{w*.74:g} 0H{w-5}Q{w} 0 {w}-5V{-h*.6:g}Q{w} {-h*.7:g} {w*.74:g} {-h*.78:g}Z",A2)+r(w*.28,-h,w*.44,15,V2,3)+r(5,-h*.5,w-10,h*.3,V)+c(w/2,-h*.35,8,W)
+def caja(c1,c2,w=66,h=98):
+    return w, r(0,-h,w,h,c1)+r(w*.8,-h,w*.2,h,c2)+r(8,-h+12,w*.8-16,20,W)+c(w*.4,-h*.36,w*.23,W)+c(w*.4,-h*.36,w*.12,c2)
+def huevos(w=104):
+    return w, "".join(p(f"M{8+i*24}-30q0-30 11-30t11 30Z",["#f3d9b8","#fff","#f3d9b8","#e9c79c"][i]) for i in range(4))+p(f"M0-34H{w}L{w-8} 0H8Z",G2)+"".join(p(f"M{14+i*24}-34h12l-6 22Z","#c4c4c4") for i in range(4))
+def molde(w=104):
+    return w, p(f"M0-46H{w}L{w-14} 0H14Z",G2)+"".join(p(f"M{16+i*18}-46h9l{(2-i)*2} 46h-7Z","#c4c4c4") for i in range(5))+r(-4,-53,w+8,10,"#c4c4c4",5)
+def cupcake(c1=R,c2=R2):
+    return 62, p("M8-38H54L47 0H15Z",c1)+"".join(p(f"M{17+i*10}-38h5l{(1.5-i)*1.2:g} 38h-4Z",c2) for i in range(4))+p("M4-38Q0-54 14-56Q14-70 28-70Q31-82 37-82Q38-72 48-68Q52-60 48-56Q62-54 58-38Z","#fff3d6")+l("M14-48l5-4M30-60l5 3M42-48l6-2M27-46l5 2",N,4)+c(35,-84,7,A)
+def batidor():
+    return r(18,-62,11,62,K,5)+l("M23-62Q-8-108 23-134Q54-108 23-62Q8-108 23-134Q38-108 23-62","#e8e8e8",4)
+def utensilios():
+    return 74, f'<g transform="translate(2 -40) rotate(-7 23 0) scale(.8)">{batidor()}</g><g transform="translate(46 -44) rotate(9)">'+r(0,-54,9,54,"#c98a4b",4)+'<ellipse cx="4.5" cy="-60" rx="13" ry="18" fill="#c98a4b"/></g>'+r(0,-66,74,66,V,8)+r(54,-66,20,66,V2,8)+r(0,-46,74,12,W)
+def manga():
+    return 58, p("M4-104H54L36-22H22Z",G)+p("M42-104H54L36-22H31Z",G2)+p("M22-22H36L31 0H27Z","#8a8a8a")+p("M8-86H50L39-34H19Z",N)+r(0,-110,58,12,V2,5)
+def chispas(tapa=R):
+    s="".join(l(f"M{10+(i*13)%28}{-12-(i*17)%46}l{4 if i%2 else -3} 5",[R,V2,N,K][i%4],4) for i in range(10))
+    return 46, r(0,-66,46,66,G,7)+s+r(38,-60,8,54,G2)+r(3,-84,40,22,tapa,5)
+def rodillo():
+    return 150, r(0,-23,150,10,V2,5)+r(24,-36,102,36,"#d99a5b",7)+r(24,-13,102,13,"#bb7d40",6)
+def paletas():
+    q=[(12,-100,V2),(38,-116,A),(64,-98,V)]
+    s="".join(l(f"M{37+(x-37)*.35:g}-40L{x} {y}",G2,5)+c(x,y,18,f)+l(f"M{x-8} {y}a8 8 0 1 1 8 8",W,4) for x,y,f in q)
+    return 76, s+r(4,-62,68,62,K,9)+r(4,-42,68,20,N)
+def dulcero():
+    b="".join(c(20+(i*23)%54,-14-(i//3)*17,10,[R,A,V,N,V2][i%5]) for i in range(12))
+    return 92, r(0,-88,92,88,G,16)+b+r(76,-76,8,58,W,4)+r(12,-102,68,18,K,6)+c(46,-106,8,K)
+def barra(f,f2):
+    return 96, r(0,-32,96,32,f,3)+r(0,-32,12,32,f2)+r(84,-32,12,32,f2)+r(24,-22,48,12,W,3)
+def apilar(*it):
+    y=0;s="";w=0
+    for (q,g),h in it: s+=f'<g transform="translate(0 {-y})">{g}</g>';y+=h;w=max(w,q)
+    return w,s
+def six():
+    s="".join(f'<g transform="translate({i*38} 0)">{botella(CAFE,CAFE2,A,118,36)[1]}</g>' for i in range(3)); return 114, s+r(-4,-52,122,52,N,3)+r(-4,-34,122,16,W)
+def fila(items,x0,y,gap):
+    s="";x=x0
+    for w,g in items: s+=f'<g transform="translate({x:g} {y:g})">{g}</g>';x+=w+gap
+    return s,x-gap
+def justo(items,x0,x1,y):
+    gap=(x1-x0-sum(i[0] for i in items))/(len(items)-1); assert gap>3,gap; return fila(items,x0,y,gap)[0]
+def svg(n,w,h,b): (IMG/n).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}">{b}</svg>\n',encoding="utf-8")
+
+def estante(n,items,gap=14,alto=150):
+    b,x=fila(items,6,alto,gap); svg(f"estante-{n}.svg",x+6,alto,b)
+
+estante("abarroteria",[espiga(V,V2),espiga(N,N2),apilar((lata(V,V2,56),62),(lata(N,N2,56),62)),aceite(),aceite(),caja(A,A2),huevos(),frasco(N,N2,K)])
+estante("reposteria",[molde(),utensilios(),chispas(N),chispas(V),cupcake(V,V2),cupcake(N,N2),manga(),rodillo()])
+estante("golosinas",[dulcero(),bolsa(A,A2),bolsa(V,V2),paletas(),apilar((barra(N,N2),34),(barra(V,V2),34),(barra(A,A2),34))])
+estante("bebidas",[six(),botella(VID,VID2,A),ron(),botella(CAFE,CAFE2,N),lata(A,A2,82,46),lata(V,V2,82,46)])
+
+# Fachada: el toldo del logo sobre los estantes
+def toldo(x0,x1,y0,ya,yb,sang,n=13):
+    s="";a=(x1-x0)/n;t0=x0+sang;ta=(x1-x0-2*sang)/n
+    for i in range(n):
+        f,f2=(("#f7b02d",N) if i%2==0 else ("#fff","#e6e6e6"))
+        s+=p(f"M{t0+i*ta:g} {y0}H{t0+(i+1)*ta:g}L{x0+(i+1)*a:g} {ya}H{x0+i*a:g}Z",f)+p(f"M{x0+i*a:g} {ya}H{x0+(i+1)*a:g}V{yb-a*.42:g}Q{x0+(i+1)*a:g} {yb} {x0+(i+.5)*a:g} {yb}T{x0+i*a:g} {yb-a*.42:g}Z",f2)
+    return s+r(t0-8,y0-14,x1-x0-2*sang+16,15,K,7)
+BX,BX1=46,834
+b=r(BX,120,BX1-BX,640,R)+r(BX,120,BX1-BX,152,R2)
+f1=[caja(N,N2),espiga(V,V2),lata(A,A2),lata(A,A2),frasco(N,N2,K),aceite(),aceite(),dulcero(),bolsa(V,V2)]
+f2=[bolsa(A,A2),bolsa(N,N2),utensilios(),chispas(V),cupcake(V,V2),molde(),manga(),espiga(N,N2),lata(V,V2)]
+f3=[six(),botella(VID,VID2,A),ron(),paletas(),huevos(),caja(A,A2),frasco(V,V2,K),lata(N,N2)]
+for y,f in ((408,f1),(576,f2),(742,f3)):
+    b+=justo(f,BX+34,BX1-34,y)+r(BX,y,BX1-BX,18,W)+(r(BX,y+18,BX1-BX,8,R2) if y<700 else "")
+b+=r(BX-14,120,16,640,K)+r(BX1-2,120,16,640,K)+toldo(4,876,20,170,236,110)
+svg("tienda.svg",880,760,b)
+
+# Croquis de la ubicación (sin escala). El texto usa la fuente de la página, por eso va incrustado en index.html.
+def t(x,y,s,sz=25,f=K,w=600,x2=""): return f'<text x="{x}" y="{y}" font-size="{sz}" font-weight="{w}" fill="{f}" text-anchor="middle"{x2}>{s}</text>'
+M="#fbc45c"
+b=r(0,0,560,720,W,10)
+for x,w in ((0,240),(306,254)):
+    for y,h in ((188,120),(360,130),(542,178)): b+=r(x,y,w,h,M,6)
+b+=r(0,0,560,136,V,6)+"".join(c(x,y,q,V2) for x,y,q in ((44,42,24),(98,96,18),(500,50,28),(452,100,16)))
+b+=t(280,78,"Parque central",31,K,700)+l("M254 160V512H300",R,7,' stroke-dasharray="2 17"')
+b+=t(0,0,"Calle de la municipalidad",22,K,500,' transform="translate(280 336) rotate(90)"')
+b+=r(116,402,124,88,W,6)+t(178,455,"Alutech")
+b+=r(62,542,178,108,W,6)+t(151,590,"Mi Tienda")+t(151,620,"Natural")
+b+=r(434,542,126,108,W,6)+t(497,580,"Clínica",22)+t(497,606,"Dental Los",22)+t(497,632,"Valles",22)
+b+=r(306,542,122,108,K,6)+t(367,604,"Donde",29,A,800)+t(367,635,"Vivi",29,A,800)
+b+='<g transform="translate(367 568) scale(.44)">'+p("M0 0C-27-64-88-104-88-172a88 88 0 1 1 176 0C88-104 27-64 0 0Z",R)+c(0,-172,46,W)+'</g>'
+svg("croquis.svg",560,720,b)  # copiar dentro de <figure> en index.html
